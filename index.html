@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Faizah | Portofolio Data</title>
+    <meta name="description" content="Dashboard dan pembersihan data proyek Faizah." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --black: #000;
+        --ink: #0c0e12;
+        --ink-soft: #181b22;
+        --white: #fff;
+        --mist: #f3f6fb;
+        --muted-dark: #9aa3b2;
+        --muted-light: #5b6472;
+        --blue: #2563eb;
+        --blue-hover: #1d4fc4;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+      body { font-family: "Inter", system-ui, sans-serif; background: var(--white); color: var(--ink); line-height: 1.6; }
+      h1, h2, h3 { font-family: "Space Grotesk", "Inter", sans-serif; line-height: 1.1; }
+      a { color: inherit; }
+      :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+      .wrap { width: min(1240px, 100% - 40px); margin-inline: auto; }
+
+      /* Hero */
+      .hero { background: var(--black); color: var(--white); padding: 28px 0 96px; }
+      .nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 96px; font-weight: 500; }
+      .nav a { text-decoration: none; }
+      .nav .links { display: flex; gap: 24px; color: var(--muted-dark); }
+      .nav .links a:hover { color: var(--white); }
+      .hero h1 { font-size: clamp(2.6rem, 8vw, 5.4rem); font-weight: 700; letter-spacing: -0.03em; max-width: 15ch; }
+      .hero p { margin-top: 24px; max-width: 54ch; color: var(--muted-dark); font-size: 1.1rem; }
+      .btn { display: inline-block; background: var(--blue); color: var(--white); font-weight: 500; text-decoration: none; padding: 12px 26px; border-radius: 999px; transition: background 0.2s; }
+      .btn:hover { background: var(--blue-hover); }
+      .hero .btn { margin-top: 36px; }
+
+      /* Section umum */
+      .work, .certs { padding: 96px 0; }
+      .work { background: var(--white); color: var(--ink); }
+      .certs { background: var(--black); color: var(--white); }
+      .section-title { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.02em; }
+      .sub { margin-top: 8px; color: var(--muted-light); }
+      .certs .sub { color: var(--muted-dark); }
+
+      /* Slider (dipakai Proyek dan Sertifikat) */
+      .carousel {
+        position: relative; margin-top: 48px; container-type: inline-size;
+        --gap: 28px; --cols: 3;
+        --card-w: calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols));
+      }
+      .track { display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 4px 0 8px; }
+      .track::-webkit-scrollbar { display: none; }
+
+      .card { flex: 0 0 var(--card-w); scroll-snap-align: start; background: var(--ink); color: var(--white); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+      .certs .card { background: var(--ink-soft); }
+      .thumb { position: relative; aspect-ratio: 4 / 3; background: var(--ink-soft); display: grid; place-items: center; font-family: "Space Grotesk", sans-serif; font-size: 3.4rem; font-weight: 700; color: #2c3140; }
+      .certs .thumb { background: #11141a; }
+      .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+      .thumb .overlay { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(12, 14, 18, 0.55); opacity: 0; transition: opacity 0.25s; }
+      .card:hover .overlay, .card:focus-within .overlay { opacity: 1; }
+      .overlay a { color: var(--white); font-size: 1.15rem; font-weight: 500; text-decoration: none; }
+      .overlay a::after { content: ""; position: absolute; inset: 0; }
+      .overlay a:focus-visible { outline: none; }
+      .overlay a:focus-visible::after { outline: 3px solid var(--blue); outline-offset: -3px; }
+
+      .info { padding: 20px 22px 24px; }
+      .info h3 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; }
+      .info p { color: var(--muted-dark); font-size: 0.95rem; margin-top: 8px; }
+      .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+      .tags span { font-size: 0.8rem; padding: 3px 12px; border: 1px solid #3a4150; border-radius: 999px; color: var(--muted-dark); }
+      .meta { color: #6ea0ff; font-size: 0.85rem; margin-top: 4px; }
+
+      /* Panah: kiri putih, kanan biru */
+      .arrow { position: absolute; top: calc(var(--card-w) * 0.375 + 4px); transform: translateY(-50%); z-index: 2; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25); transition: background 0.2s, color 0.2s, opacity 0.2s; }
+      .arrow svg { width: 20px; height: 20px; }
+      .arrow.prev { left: -22px; background: var(--white); color: var(--black); border: 1.5px solid var(--black); }
+      .arrow.prev:hover:not(:disabled) { background: var(--black); color: var(--white); border-color: var(--white); }
+      .arrow.next { right: -22px; background: var(--blue); color: var(--white); border: 1.5px solid var(--blue); }
+      .arrow.next:hover:not(:disabled) { background: var(--blue-hover); border-color: var(--blue-hover); }
+      .arrow:disabled { opacity: 0.35; cursor: default; }
+
+      @media (max-width: 1320px) { .arrow.prev { left: 8px; } .arrow.next { right: 8px; } }
+      @media (max-width: 900px) { .carousel { --cols: 2; } }
+      @media (max-width: 600px) { .carousel { --cols: 1; } }
+      @media (hover: none) {
+        .thumb .overlay { opacity: 1; background: linear-gradient(to top, rgba(12, 14, 18, 0.85), transparent 55%); place-items: end start; padding: 16px; }
+      }
+
+      /* Kontak (di bawah sertifikat) */
+      .contact { margin-top: 96px; padding-top: 56px; border-top: 1px solid #262b36; }
+      .contact h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); letter-spacing: -0.02em; max-width: 20ch; }
+      .contact p { color: var(--muted-dark); margin-top: 12px; }
+      .contact .btn { margin-top: 24px; }
+      .social { display: flex; gap: 24px; margin-top: 24px; color: var(--muted-dark); }
+      .social a:hover { color: var(--white); }
+      footer { margin-top: 48px; color: var(--muted-dark); font-size: 0.9rem; }
+
+      @media (prefers-reduced-motion: reduce) {
+        html, .track { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <nav class="nav">
+          <a href="#top"><strong>Faizah</strong></a>
+          <div class="links">
+            <a href="#proyek">Proyek</a>
+            <a href="#sertifikat">Sertifikat</a>
+            <a href="#kontak">Kontak</a>
+          </div>
+        </nav>
+        <h1 id="top">Mengolah data menjadi laporan yang mudah dipahami.</h1>
+        <p>Saya Faizah, lulusan Teknik Informatika yang bekerja dengan Excel, Google Sheets, dan Looker Studio untuk membersihkan data, mengelola data, menyusun dashboard, dan menarik kesimpulan dari angka.</p>
+        <a class="btn" href="#proyek">Lihat proyek</a>
+      </div>
+    </header>
+
+    <main class="work" id="proyek">
+      <div class="wrap">
+        <h2 class="section-title">Proyek</h2>
+        <p class="sub">Klik Lihat untuk membuka dashboard atau datanya.</p>
+
+        <div class="carousel">
+          <button class="arrow prev" type="button" aria-label="Geser ke kiri">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+
+          <div class="track" tabindex="0" role="region" aria-label="Daftar proyek">
+            <article class="card">
+              <div class="thumb">
+                <img src="Img/Dashboard UMKM.jpg" alt="" onerror="this.remove()" />
+                <div class="overlay"><a href="https://datastudio.google.com/reporting/38c7530f-bad4-40ec-9448-8885dc03fafa" target="_blank" rel="noopener">Lihat</a></div>
+              </div>
+              <div class="info">
+                <h3>Dampak MotoGP Mandalika bagi UMKM Lombok</h3>
+                <p>Dashboard keterlibatan UMKM lokal di MotoGP Mandalika 2026: 769 UMKM mencatat omzet Rp2,94 miliar, tetapi jumlahnya baru sekitar 0,3% dari ±233 ribu UMKM Lombok (data 2024). Disertai rekomendasi memperluas keterlibatan UMKM dan mendampingi usaha mikro.</p>
+                <div class="tags"><span>Looker Studio</span><span>Google Sheets</span><span>Insight</span><span>Rekomendasi</span></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="thumb">
+                <img src="Img/Dashboard Pengeluaran Wisuda.png" alt="" onerror="this.remove()" />
+                <div class="overlay"><a href="https://docs.google.com/spreadsheets/d/1Yrrp0Q8QytsOPbEtKIxzC9AzaXpOcTlv3xAIYnbxeqE/edit?usp=sharing" target="_blank" rel="noopener">Lihat</a></div>
+              </div>
+              <div class="info">
+                <h3>Dashboard Anggaran Wisuda</h3>
+                <p>Memantau 98 transaksi dengan total Rp2.918.500 dari semua kategori, serta membandingkan pengeluaran wisuda dengan non-wisuda.</p>
+                <div class="tags"><span>Dashboard</span><span>KPI</span><span>Tren harian</span><span>Pivot Table</span><span>Pivot Chart</span></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="thumb">
+                <img src="Img/dataset ta.png" alt="" onerror="this.remove()" />
+                <div class="overlay"><a href="https://docs.google.com/spreadsheets/d/1yTscXUXiSCeAkAlV5gm05zhw-xfwl49J/edit?usp=sharing&ouid=101377189574566930916&rtpof=true&sd=true" target="_blank" rel="noopener">Lihat</a></div>
+              </div>
+              <div class="info">
+                <h3>Pembersihan Data Daftar Tanaman</h3>
+                <p>Merapikan data mentah tanaman untuk Tugas Akhir menjadi tabel bersih berisi nama, nama latin, kategori Mesofit/Xerofit, dan sumber referensi.</p>
+                <div class="tags"><span>Data Cleaning</span><span>Excel</span></div>
+              </div>
+            </article>
+
+          </div>
+
+          <button class="arrow next" type="button" aria-label="Geser ke kanan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+      </div>
+    </main>
+
+<section class="certs" id="sertifikat">
+  <div class="wrap">
+    <h2 class="section-title">Sertifikat</h2>
+    <p class="sub">Kursus yang melatih Excel, SQL, dan visualisasi data di balik proyek-proyek di atas.</p>
+
+    <div class="carousel">
+      <button class="arrow prev" type="button" aria-label="Geser ke kiri">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+
+      <div class="track" tabindex="0" role="region" aria-label="Daftar sertifikat">
+
+        <article class="card">
+          <div class="thumb">
+            <img src="Img/Cousera Google DA.jpg" alt="Sertifikat Google Data Analytics" />
+            <div class="overlay"><a href="https://drive.google.com/file/d/1pE4Ce7Jow_H4dGsgZUc9oCXzIjUpqGKj/view?usp=sharing" target="_blank" rel="noopener">Lihat sertifikat</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="Img/Pivot table - myskill.png" alt="Sertifikat Pivot Table in Microsoft Excel" />
+            <div class="overlay"><a href="https://drive.google.com/file/d/1VvDACkk1XPNtqGVkRxUbU92-_Vt6lZ_T/view?usp=sharing" target="_blank" rel="noopener">Lihat sertifikat</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="Img/Tableu.jpg" alt="Sertifikat Tableau Data Visualization Basics" />
+            <div class="overlay"><a href="https://drive.google.com/file/d/1Pt28R1mOQBH1fOqEEw3vrj6xHjmkQUwA/view?usp=drive_link" target="_blank" rel="noopener">Lihat sertifikat</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="Img/Sertifikat_FAIZAH_Data Scientist Supervisor - Nasional_page-0001.jpg" alt="Sertifikat Data Scientist Supervisor" />
+            <div class="overlay"><a href="https://drive.google.com/file/d/1LJ1WRcHvInwfLXxBw4yY-MUDIXsszRPK/view?usp=drive_link" target="_blank" rel="noopener">Lihat sertifikat</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="Img/Fungsi MTK.png" alt="Sertifikat Excel Fungsi Matematika" />
+            <div class="overlay"><a href="https://drive.google.com/file/d/1wTz950brPo3-kpm4aicUyzzk_G2dMX92/view?usp=sharing" target="_blank" rel="noopener">Lihat sertifikat</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="Img/Sertifikat IF AND OR NOT.png" alt="Sertifikat Excel IF AND OR NOT" />
+            <div class="overlay"><a href="https://drive.google.com/file/d/15dL9el7iH1Fv3Rvk9YexCC6Ym_z68vvM/view?usp=drive_link" target="_blank" rel="noopener">Lihat sertifikat</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="Img/Standarisasi Huruf.png" alt="Sertifikat Excel Standarisasi Huruf pada Data" />
+            <div class="overlay"><a href="https://drive.google.com/file/d/1wK_2okErBWwRlt2_dEacXE1Bat-kSSjF/view?usp=drive_link" target="_blank" rel="noopener">Lihat sertifikat</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="Img/Fundamental SQL Group By and Having .jpg" alt="" />
+            <div class="overlay"><a href="https://drive.google.com/file/d/1k7yGrDU77wyx05aDBxhhfPH_D6HVfbz9/view?usp=drive_link" target="_blank" rel="noopener">Lihat sertifikat</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="Img/Fundamental Sql Using Statement.jpg" alt="" />
+            <div class="overlay"><a href="https://drive.google.com/file/d/1OQndMCmA0vlIaBlzB6aWYWskCUwmhU3c/view?usp=sharing" target="_blank" rel="noopener">Lihat sertifikat</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="Img/Fundamental SQL Using Function and Group By.jpg" alt="" />
+            <div class="overlay"><a href="https://drive.google.com/file/d/1PEFhiCLKaNDMBygUypqOK_Ade5sWr4zx/view?usp=sharing" target="_blank" rel="noopener">Lihat sertifikat</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="Img/Fundamentasl SQL using INNER JOIN dan UNION.jpg" alt="" />
+            <div class="overlay"><a href="https://drive.google.com/file/d/1CfyC67p6pBKlfTzX0sRvFbdnm6auezlW/view?usp=sharing" target="_blank" rel="noopener">Lihat sertifikat</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="Img/Python.jpg" alt="Sertifikat Python Fundamental for Data Science" />
+            <div class="overlay"><a href="https://drive.google.com/file/d/1AER2oXpHo6uBc4NFZU-u8UosX3kdvQqW/view?usp=sharing" target="_blank" rel="noopener">Lihat sertifikat</a></div>
+          </div>
+        </article>
+
+      </div>
+
+      <button class="arrow next" type="button" aria-label="Geser ke kanan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
+
+    <div class="contact" id="kontak">
+      <p>Kirim pesan lewat email, LinkedIn, atau WhatsApp.</p>
+      <a class="btn" href="https://mail.google.com/mail/?view=cm&to=faizah.hub@gmail.com">Kirim email</a>
+      <div class="social">
+        <a href="https://www.linkedin.com/in/faizah-198692358/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://wa.me/6287822308146" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <footer>© 2026 Faizah</footer>
+    </div>
+  </div>
+</section>
+
+    <script>
+      document.querySelectorAll(".carousel").forEach(function (c) {
+        var track = c.querySelector(".track");
+        var prev = c.querySelector(".arrow.prev");
+        var next = c.querySelector(".arrow.next");
+        function step() {
+          var card = track.querySelector(".card");
+          var gap = parseFloat(getComputedStyle(track).columnGap) || 28;
+          return card.getBoundingClientRect().width + gap;
+        }
+        function update() {
+          prev.disabled = track.scrollLeft <= 2;
+          next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+        }
+        prev.addEventListener("click", function () { track.scrollBy({ left: -step() }); });
+        next.addEventListener("click", function () { track.scrollBy({ left: step() }); });
+        track.addEventListener("scroll", update, { passive: true });
+        window.addEventListener("resize", update);
+        update();
+      });
+    </script>
+  </body>
+</html>
